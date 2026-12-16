@@ -1,5 +1,5 @@
 # 포트폴리오 객체지향 개선 — 프로젝트 목록 관리 + 검색·태그 필터
-
+실행 페이지: https://rkdeogh.github.io/portfolio-oop/
 기존 포트폴리오: https://github.com/rkdeogh/rkdeogh.github.io (개선 전 원본 커밋 `1d3956f`)
 구현 방식: **방식 1 (페이지 동작 개선, JavaScript)**
 
