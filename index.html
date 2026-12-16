@@ -55,6 +55,20 @@
   .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
   .tag{font-size:.78rem;padding:3px 10px;border-radius:99px;background:#202533;color:var(--accent)}
 
+  .filter{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+  .filter input{flex:1 1 240px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);
+                background:var(--panel);color:var(--text);font:inherit}
+  .filter input:focus{outline:none;border-color:var(--accent)}
+  .tag-bar{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font:inherit;font-size:.82rem;padding:4px 12px;border-radius:99px;cursor:pointer;
+        background:#202533;color:var(--muted);border:1px solid var(--line)}
+  .chip:hover{color:var(--text)}
+  .chip.selected{background:var(--accent);color:#0b0d12;border-color:var(--accent)}
+  .reset{font:inherit;font-size:.85rem;padding:6px 12px;border-radius:8px;cursor:pointer;
+         background:none;color:var(--muted);border:1px solid var(--line)}
+  .reset:disabled{opacity:.4;cursor:default}
+  .status{color:var(--muted);font-size:.9rem;margin-bottom:16px}
+
   .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
   .skills h3{font-size:.95rem;color:var(--muted);margin-bottom:10px;font-weight:600}
 
@@ -142,23 +156,15 @@
 <section id="projects">
   <div class="wrap">
     <h2>Projects</h2>
-    <div class="grid">
-      <a class="card" href="https://rkdeogh.github.io">
-        <h3>포트폴리오 웹사이트</h3>
-        <p>지금 보고 계신 페이지입니다. HTML/CSS만으로 반응형 레이아웃을 구성하고 GitHub Pages로 배포했습니다.</p>
-        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">GitHub Pages</span></div>
-      </a>
-      <div class="card">
-        <h3>객체지향 프로그래밍 과제</h3>
-        <p>클래스 설계, 상속과 다형성을 활용해 확장하기 쉬운 구조로 프로그램을 구현했습니다.</p>
-        <div class="tags"><span class="tag">Java</span><span class="tag">OOP</span></div>
-      </div>
-      <div class="card">
-        <h3>기계학습 실습</h3>
-        <p>데이터 전처리부터 모델 학습·평가까지 기본적인 머신러닝 파이프라인을 직접 구현했습니다.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span></div>
-      </div>
+    <div class="filter">
+      <input id="project-search" type="search" placeholder="프로젝트 검색 (제목·설명·태그)" aria-label="프로젝트 검색">
+      <div id="tag-bar" class="tag-bar" aria-label="태그 필터"></div>
+      <button id="filter-reset" type="button" class="reset">필터 초기화</button>
     </div>
+    <p id="project-status" class="status" aria-live="polite"></p>
+    <!-- 카드는 js/data/projects.js 데이터를 바탕으로 ProjectListView가 그린다 -->
+    <div id="project-grid" class="grid"></div>
+    <noscript><p class="status">프로젝트 목록을 보려면 JavaScript를 켜 주세요.</p></noscript>
   </div>
 </section>
 
@@ -185,6 +191,7 @@
   </div>
 </section>
 
-<footer>© 2026 강대호 · Built with HTML &amp; CSS · Hosted on GitHub Pages</footer>
+<footer>© 2026 강대호 · Built with HTML, CSS &amp; JavaScript · Hosted on GitHub Pages</footer>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
